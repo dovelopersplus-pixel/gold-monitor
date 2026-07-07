@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gold Order Flow | Whale Tracker</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h2>GoldFlow</h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active"><a href="#">Dashboard</a></li>
+                <li><a href="#">Order Book</a></li>
+                <li><a href="#">Whale Tracker</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <header>
+                <div class="title-area">
+                    <h1>Gold Pre-Move Analysis</h1>
+                    <p class="subtitle">Tracking XAU/USDT, PAXG/USDT, XAUT/USDT</p>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-box glass">
+                        <span class="stat-label">Global 24h Vol</span>
+                        <span class="stat-value" id="global-vol">$1.24B</span>
+                    </div>
+                    <div class="stat-box glass">
+                        <span class="stat-label">PAXG/USDT (Binance)</span>
+                        <span class="stat-value highlight-gold" id="paxg-price">$--</span>
+                    </div>
+                    <div class="stat-box glass">
+                        <span class="stat-label">XAU/USDT (Bybit)</span>
+                        <span class="stat-value highlight-gold" id="xau-price">$--</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="card glass prediction-card">
+                    <h3>Next Big Move Prediction</h3>
+                    <div class="gauge-container">
+                        <div class="gauge-bar-wrapper">
+                            <div class="gauge-bar-fill" id="prediction-fill"></div>
+                        </div>
+                        <div class="gauge-labels">
+                            <span class="sell-label">SELL (Short)</span>
+                            <span class="buy-label">BUY (Long)</span>
+                        </div>
+                        <div class="gauge-value" id="prediction-value">
+                            <h2 id="prediction-text">NEUTRAL</h2>
+                            <p id="prediction-percent">50% / 50%</p>
+                        </div>
+                    </div>
+                    <div class="momentum-indicator">
+                        <span>Current Momentum:</span>
+                        <span id="momentum-text" class="neutral">Waiting for data...</span>
+                    </div>
+                </div>
+
+                <div class="card glass whale-card col-span-2">
+                    <h3>Live Whale Orders</h3>
+                    <div class="whale-feed" id="whale-feed">
+                    </div>
+                </div>
+
+                <div class="card glass exchanges-card col-span-3">
+                    <h3>Exchange Order Flow Breakdown</h3>
+                    <div class="exchange-grid" id="exchange-grid">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
